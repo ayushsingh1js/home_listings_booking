@@ -11,11 +11,11 @@ const methodOverride = require("method-override");
 const session = require("express-session");
 const MongoStore = require('connect-mongo');
 const flash = require('connect-flash');
-const expressError = require("./utils/expressError.js"); // Custom error handler
+const expressError =require("./utils/expressError.js"); // Custom error handler
 
 const passport = require("passport");
-const LocalStrategy = require("passport-local");
-const User = require("./models/user.js");
+const LocalStrategy =require("passport-local");
+const User =require("./models/user.js");
 
 app.set("view engine", "ejs");
 app.engine("ejs", ejsMate);
@@ -36,7 +36,6 @@ async function main() {
         process.exit(1); // Exit the process with an error code
     }
 }
-
 main();
 
 // Session and Flash Setup
@@ -75,7 +74,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
-passport.deserializeUser(User.deserializeUser());
+passport.deserializeUser(User.deserializeUser()); 
 
 // Middleware to pass user data to views
 app.use((req, res, next) => {
@@ -139,4 +138,4 @@ app.get("/logout", (req, res) => {
 // Server setup
 app.listen(8080, () => {
     console.log("Server is listening on port 8080");
-});
+}); 
